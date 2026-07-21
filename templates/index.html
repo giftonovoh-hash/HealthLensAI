@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HealthLens AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-success shadow">
+    <div class="container">
+        <a class="navbar-brand" href="/">🩺 HealthLens AI</a>
+
+<div>
+
+    <a href="/" class="btn btn-outline-light btn-sm">
+        Home
+    </a>
+
+    <a href="/about" class="btn btn-outline-light btn-sm">
+        About
+    </a>
+
+    <a href="/contact" class="btn btn-outline-light btn-sm">
+        Contact
+    </a>
+<a href="/history" class="btn btn-outline-light btn-sm">
+History
+</a>
+</div>
+    </div>
+</nav>
+<section class="bg-success text-white py-5">
+    <div class="container text-center">
+
+        <h1 class="display-4 fw-bold">
+            🩺 HealthLens AI
+        </h1>
+
+        <p class="lead mt-3">
+            AI-Powered Healthcare Risk Assessment System
+        </p>
+
+        <p>
+            Evaluate your health risk based on BMI and lifestyle indicators,
+            and receive personalized health recommendations.
+        </p>
+
+    </div>
+</section>
+
+</div> class="container py-5">
+
+    <div class="row text-center mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h2>❤️</h2>
+
+                <h5>Heart Health</h5>
+
+                <p>
+                    Assess potential cardiovascular risk using key health indicators.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h2>🩸</h2>
+
+                <h5>Diabetes Screening</h5>
+
+                <p>
+                    Review blood sugar information and receive a preliminary assessment.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h2>📊</h2>
+
+                <h5>Health Insights</h5>
+
+                <p>
+                    Get BMI, health score, risk level, and personalized recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg">
+
+                <div class="card-header bg-success text-white">
+
+                    <h2 class="text-center">
+    AI-Powered Health Risk Assessment
+</h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" name="name" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-control" name="age" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Gender</label>
+        <select class="form-select" name="gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Height (cm)</label>
+        <input type="number" class="form-control" name="height" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Weight (kg)</label>
+        <input type="number" class="form-control" name="weight" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Blood Pressure</label>
+        <input type="text" class="form-control" name="bp" placeholder="120/80">
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Blood Sugar (mg/dL)</label>
+        <input type="number" class="form-control" name="sugar">
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Smoking Status</label>
+        <select class="form-select" name="smoking">
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+    </div>
+
+</div>
+
+<div class="d-grid">
+    <button class="btn btn-success btn-lg">
+    🔍 Analyze My Health Risk
+</button>
+</div>
+
+</form>
+{% if result %}
+
+<div class="card mt-4 shadow">
+
+    <div class="card-header bg-primary text-white">
+        <h4>📋 Health Assessment Result</h4>
+    </div>
+
+    <h4>{{ result }}</h4>
+
+<hr>
+
+<p><strong>Health Score:</strong> {{ health_score }}/100</p>
+
+<div class="progress mb-3">
+    <div class="progress-bar bg-success" style="width: {{ health_score }}%;">
+        {{ health_score }}%
+    </div>
+</div>
+
+{% if risk_level == "HIGH" %}
+<div class="alert alert-danger text-center fw-bold">
+    🔴 HIGH RISK
+</div>
+{% elif risk_level == "MODERATE" %}
+<div class="alert alert-warning text-center fw-bold">
+    🟡 MODERATE RISK
+</div>
+{% else %}
+<div class="alert alert-success text-center fw-bold">
+    🟢 LOW RISK
+</div>
+{% endif %}
+
+<p><strong>BMI:</strong> {{ bmi }}</p>
+<p><strong>BMI Category:</strong> {{ bmi_status }}</p>
+
+<hr>
+
+<h5>💡 Health Recommendations</h5>
+
+<ul>
+{% if risk_level == "HIGH" %}
+<li>Consult a healthcare professional.</li>
+<li>Exercise regularly.</li>
+<li>Maintain a healthy diet.</li>
+
+{% elif risk_level == "MODERATE" %}
+<li>Exercise more frequently.</li>
+<li>Reduce sugary and fatty foods.</li>
+
+{% else %}
+<li>Maintain your healthy lifestyle.</li>
+<li>Continue regular exercise.</li>
+{% endif %}
+</ul>
+
+<a href="/" class="btn btn-success">
+🔙 New Assessment
+</a>
+    </div>
+</div>
+
+<p><strong>Health Score:</strong> {{ health_score }}/100</p>
+{% if risk_level == "HIGH" %}
+<div class="alert alert-danger fw-bold text-center">
+    🔴 HIGH RISK
+</div>
+
+{% elif risk_level == "MODERATE" %}
+<div class="alert alert-warning fw-bold text-center">
+    🟡 MODERATE RISK
+</div>
+
+{% else %}
+<div class="alert alert-success fw-bold text-center">
+    🟢 LOW RISK
+</div>
+
+{% endif %}
+{% if risk_level == "LOW" %}
+<span class="badge bg-success fs-6">🟢 LOW RISK</span>
+
+{% elif risk_level == "MODERATE" %}
+<span class="badge bg-warning text-dark fs-6">🟡 MODERATE RISK</span>
+
+{% else %}
+<span class="badge bg-danger fs-6">🔴 HIGH RISK</span>
+
+{% endif %}
+        <hr>
+
+        <p><strong>Body Mass Index (BMI):</strong> {{ bmi }}</p>
+
+        <p><strong>BMI Category:</strong> {{ bmi_status }}</p>
+
+        <hr>
+
+        <hr>
+
+<h5>💡 Health Recommendations</h5>
+
+<ul>
+{% if risk_level == "HIGH" %}
+    <li>Consult a healthcare professional as soon as possible.</li>
+    <li>Improve your diet and increase physical activity.</li>
+    <li>Monitor your blood pressure and blood sugar regularly.</li>
+
+{% elif risk_level == "MODERATE" %}
+    <li>Exercise at least 30 minutes most days.</li>
+    <li>Reduce processed foods and sugary drinks.</li>
+    <li>Schedule regular health check-ups.</li>
+
+{% else %}
+    <li>Maintain your healthy lifestyle.</li>
+    <li>Continue eating a balanced diet and exercising regularly.</li>
+    <li>Keep monitoring your health periodically.</li>
+{% endif %}
+</ul>
+
+        <ul>
+            {% if bmi_status == "Underweight" %}
+                <li>Eat a balanced, nutrient-rich diet.</li>
+                <li>Consult a healthcare professional if weight loss is unexplained.</li>
+            {% elif bmi_status == "Normal Weight" %}
+                <li>Maintain your healthy lifestyle.</li>
+                <li>Exercise regularly and eat balanced meals.</li>
+            {% elif bmi_status == "Overweight" %}
+                <li>Increase physical activity.</li>
+                <li>Reduce sugary drinks and processed foods.</li>
+            {% else %}
+                <li>Consult a healthcare provider for personalized advice.</li>
+                <li>Adopt a healthier diet and regular exercise routine.</li>
+            {% endif %}
+        </ul>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">
+        © 2026 HealthLens AI | Developed by Gift Onovoh
+    </p>
+</footer>
+</body>
+</html>
